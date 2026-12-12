@@ -1,0 +1,70 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bensu · Kontrol Paneli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Nunito+Sans:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#fffaf8; --blush:#f8e9e4; --blush-2:#f3dcd5; --accent:#c46f68; --ink:#2c2323; --muted:#8f8282; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); font-family:"Nunito Sans",sans-serif; color:var(--ink); min-height:100vh; }
+    header { text-align:center; padding:48px 20px 12px; }
+    .logo { font-family:"Great Vibes",cursive; font-size:64px; line-height:1; color:var(--ink); text-decoration:none; }
+    h1 { font-family:"Playfair Display",serif; font-size:22px; margin:10px 0 4px; }
+    header p { color:var(--muted); margin:0; }
+    main { max-width:960px; margin:0 auto; padding:32px 20px 60px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+    .card { background:#fff; border:1px solid var(--blush-2); border-radius:10px; padding:28px 24px; text-decoration:none; color:var(--ink); display:flex; flex-direction:column; gap:10px; transition:transform .2s, box-shadow .2s; }
+    .card:hover { transform:translateY(-3px); box-shadow:0 14px 30px -18px rgba(44,35,35,.4); }
+    .icon { width:48px; height:48px; border-radius:50%; background:var(--blush); display:flex; align-items:center; justify-content:center; font-size:22px; }
+    .card h2 { font-family:"Playfair Display",serif; font-size:20px; margin:4px 0 0; }
+    .card p { margin:0; color:#5b5050; font-size:15px; line-height:1.55; }
+    .card span.go { margin-top:auto; color:var(--accent); font-weight:700; font-size:13px; letter-spacing:.12em; text-transform:uppercase; }
+    .note { grid-column:1/-1; background:var(--blush); border-radius:10px; padding:18px 22px; font-size:14px; line-height:1.6; }
+    .note b { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">Bensu</a>
+    <h1>Kontrol Paneli</h1>
+    <p>Her bölüm kendi şifresiyle korunur. Bu sayfada gizli bilgi yoktur.</p>
+  </header>
+  <main>
+    <a class="card" href="/admin/">
+      <div class="icon">✍️</div>
+      <h2>Yazılarım</h2>
+      <p>Yeni yazı ekle, eskilerini düzenle ya da sil, kapak görseli yükle. Kaydettiğin yazı 1-2 dakika içinde sitede yayında olur.</p>
+      <span class="go">Yazı paneline git →</span>
+    </a>
+    <a class="card" href="https://{{ site.goatcounter }}.goatcounter.com" target="_blank" rel="noopener">
+      <div class="icon">📈</div>
+      <h2>Kim, ne kadar okudu?</h2>
+      <p>Günlük ziyaretçi sayısı, en çok okunan yazılar, okuyucuların geldiği şehir/ülke, cihaz ve nereden (Instagram, Google…) geldikleri.</p>
+      <span class="go">İstatistiklere git →</span>
+    </a>
+    <a class="card" href="https://buttondown.com/subscribers" target="_blank" rel="noopener">
+      <div class="icon">💌</div>
+      <h2>Abonelerim</h2>
+      <p>Bültene kimlerin abone olduğunu e-posta adresleriyle gör, abone ekle/çıkar. Gönderdiğin bültenleri kimin açtığını da buradan görürsün.</p>
+      <span class="go">Abonelere git →</span>
+    </a>
+    <a class="card" href="https://buttondown.com/emails/new" target="_blank" rel="noopener">
+      <div class="icon">📨</div>
+      <h2>Bülten gönder</h2>
+      <p>Yeni yazını abonelerine e-postayla duyur.</p>
+      <span class="go">Bülten yaz →</span>
+    </a>
+    <div class="note">
+      <b>Not:</b> Siteyi okuyan anonim ziyaretçilerin adı ya da kimliği hiçbir sistemde görünmez (kişisel verilerin korunması gereği). İstatistiklerde kaç kişinin, hangi yazıyı, hangi şehirden ve hangi cihazla okuduğunu görürsün. İsim ve e-posta yalnızca abonelerinde görünür.
+    </div>
+  </main>
+</body>
+</html>

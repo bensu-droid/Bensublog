@@ -1,0 +1,18 @@
+{% assign aylar = "Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık" | split: "," %}
+{% assign ay = include.post.date | date: "%-m" | minus: 1 %}
+<article class="post-card reveal" data-category="{{ include.post.category }}" data-month="{{ include.post.date | date: '%Y-%m' }}" data-url="{{ include.post.url | relative_url }}">
+  <a href="{{ include.post.url | relative_url }}" class="post-card-thumb" tabindex="-1" aria-hidden="true">
+    {% if include.post.image %}<img src="{{ include.post.image | relative_url }}" alt="" loading="lazy">{% endif %}
+  </a>
+  <div class="post-card-body">
+    <a href="{{ '/yazilar.html' | relative_url }}#{{ include.post.category | uri_escape }}" class="cat-label">{{ include.post.category }}</a>
+    <h2 class="post-card-title"><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h2>
+    <div class="meta">
+      <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%-d" }} {{ aylar[ay] }} {{ include.post.date | date: "%Y" }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{{ include.post.content | strip_html | number_of_words | divided_by: 200 | plus: 1 | floor }} dk okuma</span>
+    </div>
+    <p class="post-card-excerpt">{{ include.post.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
+    <a href="{{ include.post.url | relative_url }}" class="read-more">Devamını Oku</a>
+  </div>
+</article>

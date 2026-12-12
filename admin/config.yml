@@ -1,0 +1,46 @@
+# Yazı yönetim paneli (Sveltia CMS) ayarları — bensu.blog/admin
+backend:
+  name: github
+  repo: bensu-droid/Bensublog
+  branch: main
+  commit_messages:
+    create: "Yeni yazı: {{slug}}"
+    update: "Yazı güncellendi: {{slug}}"
+    delete: "Yazı silindi: {{slug}}"
+    uploadMedia: "Görsel yüklendi: {{path}}"
+    deleteMedia: "Görsel silindi: {{path}}"
+
+site_url: https://bensu.blog
+display_url: https://bensu.blog
+locale: tr
+
+media_folder: images
+public_folder: /images
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: yazilar
+    label: Yazılar
+    label_singular: Yazı
+    folder: _posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "yazilar/{{filename}}.html"
+    summary: "{{title}} — {{category}} ({{date | date('DD.MM.YYYY')}})"
+    sortable_fields: [date, title, category]
+    view_groups:
+      - { label: Kategori, field: category }
+    fields:
+      - { label: Düzen, name: layout, widget: hidden, default: post }
+      - { label: Başlık, name: title, widget: string }
+      - { label: Tarih, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss ZZ" }
+      - label: Kategori
+        name: category
+        widget: select
+        options: [Psikoloji, Astroloji, Kişisel Gözlemler]
+      - { label: Kapak görseli, name: image, widget: image, hint: "Kare ya da 4:3 oranlı, en az 1200 px genişliğinde bir görsel önerilir." }
+      - { label: Kısa özet, name: excerpt, widget: text, hint: "Ana sayfadaki kartta ve Google'da görünen 1-2 cümle." }
+      - { label: Yazı, name: body, widget: markdown }

@@ -1,0 +1,54 @@
+---
+layout: default
+nav: /yazilar.html
+---
+{% assign aylar = "Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık" | split: "," %}
+{% assign ay = page.date | date: "%-m" | minus: 1 %}
+<div class="container layout-2col" id="icerik">
+  <main class="main-col">
+    <article class="single">
+      <header class="single-header">
+        <a href="{{ '/yazilar.html' | relative_url }}#{{ page.category | uri_escape }}" class="cat-label">{{ page.category }}</a>
+        <h1>{{ page.title }}</h1>
+        <div class="meta">
+          <span>{{ site.author.name }}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d" }} {{ aylar[ay] }} {{ page.date | date: "%Y" }}</time>
+          <span aria-hidden="true">·</span>
+          <span>{{ content | strip_html | number_of_words | divided_by: 200 | plus: 1 | floor }} dk okuma</span>
+        </div>
+      </header>
+
+      {% if page.image %}
+      <figure class="single-image"><img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}"></figure>
+      {% endif %}
+
+      <div class="prose">
+        {{ content }}
+      </div>
+
+      <footer class="single-footer">
+        <div class="share">
+          <span>Paylaş:</span>
+          <a href="https://wa.me/?text={{ page.title | append: ' ' | append: page.url | prepend: site.url | uri_escape }}" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://twitter.com/intent/tweet?text={{ page.title | uri_escape }}&url={{ page.url | absolute_url | uri_escape }}" target="_blank" rel="noopener">X</a>
+          <button type="button" class="copy-link" data-url="{{ page.url | absolute_url }}">Bağlantıyı kopyala</button>
+        </div>
+
+        <div class="author-box">
+          <img src="{{ site.author.avatar | relative_url }}" alt="" width="72" height="72">
+          <div>
+            <strong>{{ site.author.name }}</strong>
+            <p>{{ site.author.bio }}</p>
+          </div>
+        </div>
+
+        <nav class="post-nav" aria-label="Diğer yazılar">
+          {% if page.previous %}<a href="{{ page.previous.url | relative_url }}" class="prev"><span>← Önceki yazı</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+          {% if page.next %}<a href="{{ page.next.url | relative_url }}" class="next"><span>Sonraki yazı →</span>{{ page.next.title }}</a>{% endif %}
+        </nav>
+      </footer>
+    </article>
+  </main>
+  {% include sidebar.html id="post" %}
+</div>

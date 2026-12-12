@@ -1,0 +1,65 @@
+{% assign aylar = "Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık" | split: "," %}
+<aside class="sidebar" aria-label="Kenar çubuğu">
+
+  <section class="widget widget-about">
+    <img src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" class="about-avatar" width="120" height="120">
+    <h3 class="widget-title">Merhaba, ben {{ site.author.name }}</h3>
+    <p>{{ site.author.bio }}</p>
+    <a href="{{ '/hakkimda.html' | relative_url }}" class="read-more">Hakkımda</a>
+    <span class="signature" aria-hidden="true">{{ site.author.name }}</span>
+  </section>
+
+  <section class="widget widget-newsletter">
+    <h3 class="widget-title">Bültenime Abone Ol</h3>
+    <p>Yeni yazılar e-posta kutuna gelsin. Spam yok, söz.</p>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/{{ site.buttondown }}" method="post" target="_blank" class="newsletter-form">
+      <label for="bd-email-{{ include.id | default: 's' }}" class="sr-only">E-posta adresin</label>
+      <input type="email" name="email" id="bd-email-{{ include.id | default: 's' }}" placeholder="E-posta adresin" required>
+      <input type="hidden" name="tag" value="site">
+      <button type="submit">Abone Ol</button>
+    </form>
+  </section>
+
+  <section class="widget">
+    <h3 class="widget-title">Kategoriler</h3>
+    <ul class="cat-list">
+      {% for c in site.categories_list %}
+      {% assign n = site.posts | where: "category", c | size %}
+      <li><a href="{{ '/yazilar.html' | relative_url }}#{{ c | uri_escape }}">{{ c }}</a><span>{{ n }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="widget">
+    <h3 class="widget-title">Son Yazılar</h3>
+    <ul class="mini-posts">
+      {% for p in site.posts limit: 4 %}
+      {% assign ay = p.date | date: "%-m" | minus: 1 %}
+      <li>
+        <a href="{{ p.url | relative_url }}" class="mini-thumb" tabindex="-1" aria-hidden="true">{% if p.image %}<img src="{{ p.image | relative_url }}" alt="" loading="lazy">{% endif %}</a>
+        <div>
+          <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+          <time>{{ p.date | date: "%-d" }} {{ aylar[ay] }} {{ p.date | date: "%Y" }}</time>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="widget">
+    <h3 class="widget-title">Arşiv</h3>
+    <ul class="cat-list">
+      {% assign groups = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
+      {% for g in groups %}
+      {% assign first = g.items | first %}{% assign ay = first.date | date: "%-m" | minus: 1 %}
+      <li><a href="{{ '/yazilar.html' | relative_url }}#ay-{{ g.name }}">{{ aylar[ay] }} {{ first.date | date: "%Y" }}</a><span>{{ g.items | size }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="widget widget-follow">
+    <h3 class="widget-title">Beni Takip Et</h3>
+    <a href="https://instagram.com/{{ site.instagram }}" target="_blank" rel="noopener" class="follow-btn">Instagram · @{{ site.instagram }}</a>
+  </section>
+
+</aside>
