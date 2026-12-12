@@ -20,6 +20,7 @@ public_folder: /images
 slug:
   encoding: ascii
   clean_accents: true
+  transliterate_locale: tr
 
 collections:
   - name: yazilar
@@ -27,7 +28,10 @@ collections:
     label_singular: Yazı
     folder: _posts
     create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    slug:
+      template: "{{year}}-{{month}}-{{day}}-{{slug}}"
+      editable: [create]
+      hint: "Yazının bağlantısı. Türkçe harf kullanma: örneğin ozur-gelmeyince"
     preview_path: "yazilar/{{filename}}.html"
     summary: "{{title}} — {{category}} ({{date | date('DD.MM.YYYY')}})"
     sortable_fields: [date, title, category]

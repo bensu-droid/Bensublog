@@ -7,8 +7,6 @@ image: /images/efe56ca64f8cd5cb1707d199c016dce7.jpg
 excerpt: Gelmeyen bir özrün ardından kimin daha çok kırıldığını, bağlanma stilleri üzerinden ele aldığım bir yazı.
 ---
 
-Özür Gelmeyince
-
 Bir tartışmanın ardından gelmeyen o mesajı bekleyenleri—ve o mesajı bir türlü yazamayanları—son zamanlarda daha dikkatli gözlemliyorum. Beklenen şey çoğu zaman uzun bir açıklama bile değil; "haklısın, özür dilerim" gibi kısacık bir cümle. Gelmiyor. Bazılarımız bir süre sonra omuz silkip hayatına devam ediyor, bazılarımız ise gece boyunca o sessizliği evirip çeviriyor ve her dakikasına yeni bir anlam yüklüyor. Aynı olay, iki bambaşka iç dünya...
 
 Tam bu noktada insanın aklına şu soru geliyor: Özür gelmediğinde kim daha çok kırılıyor? Kasım ayında yayımlanan bir araştırma tam olarak bu sorunun peşine düşmüş (Davison ve ark., 2026). Cevabın bir kısmı da kanımca psikolojinin en sevdiğim kavramlarından birinde saklı: bağlanma.
